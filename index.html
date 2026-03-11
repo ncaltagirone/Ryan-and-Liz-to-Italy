@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Ryan & Liz Go to Rome</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ochre: #C8872A;
+    --ochre-light: #E5AA5A;
+    --sienna: #A03020;
+    --travertine: #F2EAD8;
+    --stone: #1C1810;
+    --fresco: #4A6741;
+    --shadow: #2A1F14;
+    --text-dark: #261A0E;
+    --text-mid: #5C4030;
+    --marble: #FAF6EE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--stone);
+    color: var(--travertine);
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ─── INTRO SCREEN ─── */
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow: hidden;
+    background: #080604;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .intro-title {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: 1rem;
+    opacity: 0;
+    animation: riseTitle 1s ease forwards 4.8s;
+  }
+  @keyframes riseTitle {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .intro-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    color: var(--ochre);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .intro-title p {
+    font-size: 0.82rem;
+    color: rgba(242,234,216,0.55);
+    margin-top: 0.35em;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .intro-enter {
+    margin-top: 1.8rem;
+    opacity: 0;
+    animation: riseTitle 0.8s ease forwards 6s;
+    background: none;
+    border: 1px solid rgba(200,135,42,0.5);
+    color: var(--ochre-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.4rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .intro-enter:hover, .intro-enter:active {
+    background: var(--ochre);
+    color: #fff;
+  }
+
+  /* ─── MAIN APP ─── */
+  #app {
+    display: none;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--travertine);
+    color: var(--text-dark);
+  }
+
+  .app-header {
+    background: var(--sienna);
+    padding: 0.7rem 1rem 0.5rem;
+    text-align: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .app-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 4.5vw, 1.35rem);
+    color: var(--ochre-light);
+    letter-spacing: 0.02em;
+  }
+  .app-header .subtitle {
+    font-size: 0.68rem;
+    color: rgba(242,234,216,0.6);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  /* Tab bar */
+  .tab-bar {
+    display: flex;
+    background: var(--stone);
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border-bottom: 2px solid var(--ochre);
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 0.6rem 1rem;
+    background: none;
+    border: none;
+    color: rgba(242,234,216,0.45);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+  }
+  .tab-btn.active {
+    color: var(--ochre-light);
+    border-bottom: 2px solid var(--ochre-light);
+  }
+
+  /* Content area */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── SHARED CONTENT STYLES ─── */
+  .content-tab { padding: 0.8rem; }
+
+  .content-hero {
+    background: var(--sienna);
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin-bottom: 0.8rem;
+    border-left: 4px solid var(--ochre);
+  }
+  .content-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--ochre-light);
+  }
+  .content-hero p {
+    font-size: 0.93rem;
+    color: rgba(242,234,216,0.82);
+    margin-top: 0.3em;
+    line-height: 1.55;
+  }
+
+  /* Church rules banner */
+  .church-rules {
+    background: var(--shadow);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.8rem;
+    border-left: 4px solid var(--fresco);
+  }
+  .church-rules h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: #8FC882;
+    font-style: italic;
+    margin-bottom: 0.4rem;
+  }
+  .church-rules p {
+    font-size: 0.86rem;
+    color: rgba(242,234,216,0.78);
+    line-height: 1.6;
+    margin-bottom: 0.3rem;
+  }
+  .church-rules p:last-child { margin-bottom: 0; }
+
+  /* Alert/logistics flag */
+  .alert-banner {
+    background: #3D1A08;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.8rem;
+    border-left: 4px solid var(--ochre);
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-text { font-size: 0.88rem; color: rgba(242,234,216,0.88); line-height: 1.55; }
+  .alert-text strong { color: var(--ochre-light); }
+
+  /* Artwork cards */
+  .artwork-card {
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 0.9rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  .artwork-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    background: #D4C9B5;
+  }
+  .artwork-img.natural {
+    aspect-ratio: unset;
+    object-fit: contain;
+    height: auto;
+  }
+
+  .artwork-img-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #D4C9B5 0%, #C0B09A 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #8C7B68;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    gap: 0.4rem;
+  }
+  .artwork-img-placeholder span { font-size: 2rem; opacity: 0.5; }
+
+  .artwork-header {
+    background: var(--stone);
+    padding: 0.7rem 1rem;
+  }
+  .artwork-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--ochre-light);
+    font-style: italic;
+  }
+  .artwork-meta {
+    font-size: 0.75rem;
+    color: rgba(242,234,216,0.55);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .artwork-body {
+    padding: 0.9rem 1rem;
+  }
+  .artwork-location {
+    font-size: 0.78rem;
+    color: var(--sienna);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .artwork-desc {
+    font-size: 0.93rem;
+    color: var(--text-dark);
+    line-height: 1.65;
+    margin-bottom: 0.6rem;
+  }
+  .artwork-lookclosely {
+    background: var(--travertine);
+    border-left: 3px solid var(--ochre);
+    border-radius: 0 4px 4px 0;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.87rem;
+    color: var(--text-mid);
+    line-height: 1.55;
+    font-style: italic;
+  }
+  .artwork-lookclosely strong {
+    font-style: normal;
+    color: var(--sienna);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .artwork-detail-caption {
+    padding: 0.6rem 1rem 0.7rem;
+    font-size: 0.87rem;
+    color: var(--text-mid);
+    line-height: 1.58;
+    font-style: italic;
+    border-top: 1px solid rgba(0,0,0,0.07);
+    background: var(--marble);
+  }
+  .artwork-detail-caption strong {
+    font-style: normal;
+    color: var(--sienna);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+  .artwork-hours strong { color: var(--text-dark); }
+
+  /* ─── CONTENT SECTIONS (History, Restaurants) ─── */
+  .content-section {
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.09);
+  }
+  .section-header {
+    background: var(--stone);
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-icon { font-size: 1.1rem; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ochre-light);
+    font-style: italic;
+  }
+  .section-body {
+    padding: 0.9rem 1rem;
+    font-size: 0.93rem;
+    color: var(--text-dark);
+    line-height: 1.65;
+  }
+  .section-body strong { color: var(--sienna); font-weight: 600; }
+  .section-body em { color: var(--text-mid); }
+
+  /* Restaurant cards */
+  .resto-card {
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 0.9rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .resto-header {
+    background: var(--shadow);
+    padding: 0.7rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .resto-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--ochre-light);
+    font-style: italic;
+  }
+  .resto-vibe {
+    font-size: 0.7rem;
+    color: rgba(242,234,216,0.5);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .resto-body {
+    padding: 0.9rem 1rem;
+    font-size: 0.93rem;
+    color: var(--text-dark);
+    line-height: 1.65;
+  }
+  .resto-details {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+  .resto-details strong { color: var(--text-dark); }
+
+  /* Era badge for history */
+  .era-badge {
+    display: inline-block;
+    background: var(--ochre);
+    color: white;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    margin-bottom: 0.4rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+  }
+  .era-badge.renaissance { background: var(--fresco); }
+  .era-badge.ancient { background: var(--sienna); }
+
+  @keyframes showBtn { to { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     INTRO / ANIMATION SCREEN
+═══════════════════════════════════════════ -->
+<div id="intro">
+
+  <!-- Chicago → Rome flight map SVG
+       ViewBox: roughly -100°W to +20°E, 15°N to 70°N
+       x = (lon + 100) * (520/120)
+       y = (70 - lat) * (300/55)
+       Chicago: lon=-87.6, lat=41.8  → x≈53,  y≈151
+       Rome:    lon=12.5,  lat=41.9  → x≈492, y≈148
+  -->
+  <svg id="introSvg" viewBox="0 0 520 300"
+       style="position:absolute;inset:0;width:100%;height:100%;display:block;"
+       xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="oceanGrad" cx="50%" cy="55%" r="70%">
+        <stop offset="0%"   stop-color="#0c1628"/>
+        <stop offset="60%"  stop-color="#070e1c"/>
+        <stop offset="100%" stop-color="#030810"/>
+      </radialGradient>
+      <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e2c14"/>
+        <stop offset="100%" stop-color="#111a0c"/>
+      </linearGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%"   stop-color="rgba(255,245,200,0.9)"/>
+        <stop offset="40%"  stop-color="rgba(255,240,180,0.4)"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Ocean background -->
+    <rect width="520" height="300" fill="url(#oceanGrad)"/>
+
+    <!-- Star field -->
+    <g opacity="0.85">
+      <circle cx="12"  cy="10"  r="0.8" fill="white" opacity="0.9"/>
+      <circle cx="42"  cy="22"  r="0.6" fill="white" opacity="0.7"/>
+      <circle cx="75"  cy="6"   r="0.9" fill="white" opacity="0.8"/>
+      <circle cx="100" cy="30"  r="0.6" fill="white" opacity="0.6"/>
+      <circle cx="128" cy="14"  r="0.8" fill="white" opacity="0.9"/>
+      <circle cx="158" cy="26"  r="0.5" fill="white" opacity="0.7"/>
+      <circle cx="185" cy="9"   r="0.7" fill="white" opacity="0.8"/>
+      <circle cx="212" cy="20"  r="0.9" fill="white" opacity="0.6"/>
+      <circle cx="242" cy="11"  r="0.6" fill="white" opacity="0.9"/>
+      <circle cx="270" cy="33"  r="0.7" fill="white" opacity="0.7"/>
+      <circle cx="298" cy="16"  r="0.8" fill="white" opacity="0.8"/>
+      <circle cx="328" cy="7"   r="0.6" fill="white" opacity="0.6"/>
+      <circle cx="355" cy="24"  r="0.9" fill="white" opacity="0.9"/>
+      <circle cx="382" cy="13"  r="0.6" fill="white" opacity="0.7"/>
+      <circle cx="408" cy="28"  r="0.7" fill="white" opacity="0.5"/>
+      <circle cx="436" cy="9"   r="0.8" fill="white" opacity="0.8"/>
+      <circle cx="462" cy="21"  r="0.6" fill="white" opacity="0.9"/>
+      <circle cx="490" cy="12"  r="0.7" fill="white" opacity="0.7"/>
+      <circle cx="508" cy="30"  r="0.8" fill="white" opacity="0.6"/>
+      <circle cx="28"  cy="52"  r="0.6" fill="white" opacity="0.5"/>
+      <circle cx="85"  cy="45"  r="0.7" fill="white" opacity="0.7"/>
+      <circle cx="142" cy="58"  r="0.5" fill="white" opacity="0.6"/>
+      <circle cx="198" cy="43"  r="0.8" fill="white" opacity="0.8"/>
+      <circle cx="256" cy="54"  r="0.6" fill="white" opacity="0.5"/>
+      <circle cx="315" cy="40"  r="0.7" fill="white" opacity="0.7"/>
+      <circle cx="370" cy="56"  r="0.5" fill="white" opacity="0.6"/>
+      <circle cx="425" cy="42"  r="0.8" fill="white" opacity="0.8"/>
+      <circle cx="480" cy="50"  r="0.6" fill="white" opacity="0.5"/>
+    </g>
+
+    <!-- Moon -->
+    <circle cx="60" cy="28" r="26" fill="url(#moonGlow)" opacity="0.6"/>
+    <circle cx="60" cy="28" r="9"  fill="rgba(255,250,210,0.5)"/>
+    <circle cx="60" cy="28" r="6"  fill="rgba(255,248,195,0.85)"/>
+
+    <!-- North America eastern seaboard -->
+    <path d="M 0,75 L 18,68 L 35,60 L 50,55 L 58,52 L 64,48 L 70,50
+             L 68,62 L 64,74 L 60,86 L 56,98 L 52,110
+             L 48,122 L 44,134 L 40,148 L 36,162
+             L 32,176 L 25,192 L 18,210 L 8,230
+             L 0,250 L 0,300 L 0,75 Z"
+          fill="url(#landGrad)" opacity="0.9"/>
+    <path d="M 0,28 L 22,22 L 42,16 L 62,12 L 76,18 L 80,26
+             L 75,34 L 65,42 L 55,50 L 50,55
+             L 35,60 L 18,68 L 0,75 Z"
+          fill="url(#landGrad)" opacity="0.85"/>
+
+    <!-- Great Lakes -->
+    <ellipse cx="62" cy="97"  rx="8"   ry="4"   fill="#06111f" opacity="0.9"/>
+    <ellipse cx="52" cy="102" rx="5"   ry="2.5" fill="#06111f" opacity="0.9"/>
+    <ellipse cx="70" cy="104" rx="6"   ry="2.5" fill="#06111f" opacity="0.9"/>
+    <ellipse cx="78" cy="108" rx="9"   ry="3"   fill="#06111f" opacity="0.9"/>
+
+    <!-- Greenland -->
+    <ellipse cx="195" cy="25" rx="36" ry="20" fill="#1c2c1c" opacity="0.7"/>
+    <ellipse cx="195" cy="23" rx="24" ry="12" fill="#253525" opacity="0.5"/>
+
+    <!-- Iceland -->
+    <ellipse cx="308" cy="48" rx="14" ry="7" fill="#1a2a18" opacity="0.75"/>
+
+    <!-- British Isles -->
+    <path d="M 412,80 L 424,72 L 430,78 L 428,90 L 420,95 L 412,90 Z"
+          fill="url(#landGrad)" opacity="0.9"/>
+    <ellipse cx="406" cy="90" rx="7" ry="5" fill="url(#landGrad)" opacity="0.85"/>
+
+    <!-- Western Europe -->
+    <path d="M 432,72 L 446,65 L 460,62 L 470,66
+             L 476,74 L 478,84 L 478,94
+             L 476,104 L 474,114 L 474,124
+             L 476,134 L 478,142 L 476,152
+             L 472,160 L 468,165 L 462,168
+             L 456,167 L 450,162 L 446,156
+             L 444,148 L 440,138 L 437,126
+             L 435,114 L 434,100 L 434,88
+             L 432,80 L 432,72 Z"
+          fill="url(#landGrad)" opacity="0.9"/>
+
+    <!-- Italy — boot shape, positioned around x≈485-500, y≈145-210 -->
+    <path d="M 478,142 L 486,140 L 494,142 L 498,148
+             L 496,158 L 490,165 L 484,170 L 480,178
+             L 482,186 L 488,192 L 492,200 L 490,208
+             L 484,212 L 478,208 L 476,200 L 480,192
+             L 480,184 L 476,176 L 474,168 L 475,158
+             L 476,150 L 478,142 Z"
+          fill="#22301a" opacity="0.95"/>
+
+    <!-- Sicily -->
+    <ellipse cx="490" cy="218" rx="8" ry="5" fill="#1e2c16" opacity="0.85"/>
+
+    <!-- Mediterranean / North Africa hint -->
+    <path d="M 432,235 L 470,230 L 510,226 L 520,224 L 520,300 L 432,300 Z"
+          fill="url(#landGrad)" opacity="0.6"/>
+
+    <!-- Atmosphere glow -->
+    <ellipse cx="260" cy="300" rx="290" ry="65" fill="rgba(16,48,100,0.22)"/>
+
+    <!-- ── FLIGHT PATH ── Chicago: x=53,y=151 → Rome: x=492,y=148 -->
+    <path id="flightArc"
+          d="M 53,151 C 90,151 170,22 300,26 S 468,105 492,148"
+          stroke="#C8872A"
+          stroke-width="1.8"
+          stroke-dasharray="12 6"
+          fill="none"
+          stroke-linecap="round">
+      <animate attributeName="stroke-dashoffset"
+               from="900" to="0"
+               dur="3.5s" begin="0.5s"
+               fill="freeze"/>
+      <animate attributeName="stroke-dasharray"
+               from="0 900" to="12 6"
+               dur="0s" begin="0s"
+               fill="freeze"/>
+    </path>
+
+    <!-- Chicago dot -->
+    <g filter="url(#glow)" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="0.3s" fill="freeze"/>
+      <circle cx="53" cy="151" r="5" fill="#E5AA5A"/>
+      <circle cx="53" cy="151" r="9" fill="rgba(229,170,90,0.25)"/>
+    </g>
+    <text x="60" y="147" font-size="10" fill="#E5AA5A"
+          font-family="Cormorant Garamond, Georgia, serif" opacity="0">
+      Chicago
+      <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="0.4s" fill="freeze"/>
+    </text>
+
+    <!-- Rome dot -->
+    <g filter="url(#glow)" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="4s" fill="freeze"/>
+      <circle cx="492" cy="148" r="5" fill="#E5AA5A"/>
+      <circle cx="492" cy="148" r="9" fill="rgba(229,170,90,0.25)"/>
+    </g>
+    <text x="420" y="143" font-size="10" fill="#E5AA5A"
+          font-family="Cormorant Garamond, Georgia, serif" opacity="0">
+      Roma
+      <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="4s" fill="freeze"/>
+    </text>
+
+    <!-- Plane along arc -->
+    <text font-size="14" text-anchor="middle" dominant-baseline="middle">
+      ✈️
+      <animateMotion
+        dur="3.5s"
+        begin="0.5s"
+        fill="freeze"
+        rotate="auto"
+        path="M 53,151 C 90,151 170,22 300,26 S 468,105 492,148"/>
+    </text>
+
+  </svg>
+
+  <div class="intro-title">
+    <h1>Ryan &amp; Liz<br>Go to Rome</h1>
+    <p>March 28 – April 4</p>
+  </div>
+  <button class="intro-enter" onclick="launchApp()">Enter</button>
+
+</div><!-- /intro -->
+
+
+<!-- ═══════════════════════════════════════════
+     MAIN APP
+═══════════════════════════════════════════ -->
+<div id="app">
+
+  <div class="app-header">
+    <h1>Ryan &amp; Liz Go to Rome</h1>
+    <div class="subtitle">March 28 – April 4 · Trastevere</div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('paintings', this)">🎨 Paintings</button>
+    <button class="tab-btn" onclick="showTab('sculptures', this)">🗿 Sculptures</button>
+    <button class="tab-btn" onclick="showTab('history', this)">🏛️ History</button>
+    <button class="tab-btn" onclick="showTab('restaurants', this)">🍷 Restaurants</button>
+  </div>
+
+  <div class="content">
+
+    <!-- ══════════════════════════════════════
+         TAB: PAINTINGS (Caravaggio)
+    ══════════════════════════════════════ -->
+    <div class="tab-panel active" id="tab-paintings">
+      <div class="content-tab">
+
+        <div class="content-hero">
+          <h2>Caravaggio in Rome</h2>
+          <p>Michelangelo Merisi da Caravaggio arrived in Rome around 1592, broke and unknown. Within a decade he had changed Western painting forever. What he did was deceptively simple: he pointed his light at real people — laborers, prostitutes, street kids — and painted them as sacred figures. The Church was uncomfortable. Everyone else was transfixed. These paintings are still in the churches they were made for. That's rare. Pay attention to it.</p>
+        </div>
+
+        <div class="church-rules">
+          <h3>⛪ A word before you go in</h3>
+          <p><strong>Dress code:</strong> Covered shoulders and knees for everyone, no exceptions. Carry a light scarf — it solves this problem instantly. Sandals are fine; spaghetti straps are not.</p>
+          <p><strong>Silence:</strong> These are active places of worship, not galleries. Keep voices low. No phone calls inside.</p>
+          <p><strong>Photography:</strong> Usually permitted without flash. Check posted signs — a few chapels restrict it entirely.</p>
+          <p><strong>Coin-operated lights:</strong> Many chapels have a small illuminated box near the artwork. Drop in a €0.50 or €1 coin for 1–2 minutes of proper light. Bring coins. It's worth it.</p>
+          <p><strong>Mass times:</strong> You may arrive to find the church mid-service. Wait outside or sit quietly in the back — don't walk around during Mass.</p>
+        </div>
+
+        <!-- Painting 1 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="calling-of-matthew.jpg" alt="The Calling of Saint Matthew">
+          <div class="artwork-header">
+            <div class="artwork-title">The Calling of Saint Matthew</div>
+            <div class="artwork-meta">Caravaggio · c. 1599–1600</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 San Luigi dei Francesi — Contarelli Chapel</div>
+            <p class="artwork-desc">This is the painting that made Caravaggio famous, and it's easy to see why. A beam of light cuts across a dark room — a tavern, essentially — and lands on a group of men counting money. One of them looks up. That's Matthew. In a few seconds, his entire life changes. Caravaggio sets a biblical miracle in what looks like a contemporary Roman street scene, which was startling to 1600 audiences and still feels fresh today.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              Find Christ's hand in the painting — it's easy to miss. Then notice how it echoes Michelangelo's Sistine Chapel ceiling. That's not an accident. Caravaggio was making a point about how different his vision of the sacred was from the High Renaissance ideal.
+            </div>
+            <div class="artwork-hours">
+              <strong>Hours:</strong> Mon–Sat 9:30am–12:30pm &amp; 2:30–7pm · Sun 11:30am–12:30pm &amp; 2:30–7pm<br>
+              <strong>Note:</strong> The Contarelli Chapel holds all three of Caravaggio's paintings here. Budget 20 minutes minimum in this chapel alone.
+            </div>
+          </div>
+        </div>
+
+        <!-- Painting 2 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="martyrdom-matthew.jpg" alt="The Martyrdom of Saint Matthew">
+          <div class="artwork-header">
+            <div class="artwork-title">The Martyrdom of Saint Matthew</div>
+            <div class="artwork-meta">Caravaggio · c. 1599–1600</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 San Luigi dei Francesi — Contarelli Chapel</div>
+            <p class="artwork-desc">Matthew is being murdered mid-Mass — an executioner reaches for him as he lies on the ground, an angel descends with a palm branch (the symbol of martyrdom), and everyone around them scatters in panic. Caravaggio had already reinvented religious painting with the Calling on the opposite wall; here he gives you chaos, motion, and horror. Where the Calling is still, this one is all kinetic energy. The two paintings face each other across the chapel, and the contrast is deliberate — the beginning and the end of Matthew's story, framed by the same artist's hand.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              Find the figure at the far right edge pulling back from the scene — dark-haired, looking directly out of the painting at you. That's Caravaggio. He painted himself as a witness to the murder, caught between stepping in and stepping away. It's one of the stranger self-portraits in Western art, and easy to walk right past.
+            </div>
+            <div class="artwork-hours">
+              <strong>Hours:</strong> Same as above — same church, same chapel.<br>
+              <strong>Note:</strong> Stand in the chapel doorway before entering. All three Contarelli paintings will be visible at once — the Calling and the Martyrdom facing each other on the side walls, the Matthew and the Angel above the altar between them. Take a moment before you move closer.
+            </div>
+          </div>
+          <img class="artwork-img natural" src="martyrdom-matthew-detail.jpg" alt="The Martyrdom of Saint Matthew — Caravaggio self-portrait detail" style="margin-top:0;">
+          <div class="artwork-detail-caption">
+            <strong>Detail — Caravaggio's Self-Portrait</strong>
+            By the time he painted this, Caravaggio was in his late twenties — already notorious for street brawls and a volatility that would eventually lead him to kill a man and flee Rome entirely. He puts himself here not as a hero or a saint but as a bystander, watching something terrible happen and doing nothing about it. The expression is hard to read. That ambiguity is the whole point.
+          </div>
+        </div>
+
+        <!-- Painting 4 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="saint-matthew-angel.jpg" alt="Saint Matthew and the Angel">
+          <div class="artwork-header">
+            <div class="artwork-title">Saint Matthew and the Angel</div>
+            <div class="artwork-meta">Caravaggio · c. 1602 · Second version</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 San Luigi dei Francesi — Contarelli Chapel</div>
+            <p class="artwork-desc">This is the second version of this painting — and the story of why there are two is worth knowing. Caravaggio's first attempt showed Matthew as a rough, barefoot working man, barely literate, with an angel practically guiding his hand letter by letter. The church that commissioned it rejected it as undignified. That first version was snapped up immediately by a private collector, ended up in Berlin, and was destroyed in World War II. No color reproduction exists. What hangs here today is the replacement — more decorous, the angel now counting arguments on his fingers like a teacher rather than wrestling with Matthew's hand. Still extraordinary. But knowing the first version existed, and doesn't anymore, adds something.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              Matthew perches on his bench in a kind of precarious balance — like someone who's never quite comfortable sitting still. The angel is more restrained than in the lost first version, but Caravaggio couldn't quite help himself: Matthew still looks like a man who learned to write late in life, if at all.
+            </div>
+            <div class="artwork-hours">
+              <strong>Hours:</strong> Same as above — same church, same chapel.
+            </div>
+          </div>
+        </div>
+
+        <!-- Painting 3 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="crucifixion-peter.jpg" alt="Crucifixion of Saint Peter">
+          <div class="artwork-header">
+            <div class="artwork-title">Crucifixion of Saint Peter</div>
+            <div class="artwork-meta">Caravaggio · c. 1600–01</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 Santa Maria del Popolo — Cerasi Chapel</div>
+            <p class="artwork-desc">Peter is being crucified upside-down, and Caravaggio gives us not the drama of the moment but the labor of it. The workers lifting the cross look tired. This isn't a heroic martyrdom painting — it's three ordinary guys doing a difficult physical job that happens to be an execution. The indifference of the workers is more disturbing than any amount of expressed cruelty would be.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              The laborer's buttocks are directly at the center of the composition. Caravaggio knew exactly what he was doing. He's redirecting your gaze, flattening the hierarchy — saint and laborer are equally present, equally human.
+            </div>
+            <div class="artwork-hours">
+              <strong>Hours:</strong> Mon–Sat 7:30am–12:30pm &amp; 4–7pm · Sun 8am–1:30pm &amp; 4:30–7:30pm<br>
+              <strong>Note:</strong> Santa Maria del Popolo is near the Piazza del Popolo, northern Rome — plan a morning visit if you're heading toward the Borghese Gallery.
+            </div>
+          </div>
+        </div>
+
+        <!-- Painting 4 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="conversion-saul.jpg" alt="Conversion of Saint Paul">
+          <div class="artwork-header">
+            <div class="artwork-title">Conversion of Saint Paul</div>
+            <div class="artwork-meta">Caravaggio · c. 1600–01</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 Santa Maria del Popolo — Cerasi Chapel</div>
+            <p class="artwork-desc">Saul has been knocked from his horse by a divine light and lies on his back with his arms flung upward. It's one of the most important moments in Christian history, and Caravaggio treats it with radical restraint: no angels, no heavenly rays, no drama in the faces of the bystanders. Just a man on the ground and a horse that doesn't know anything has happened. The miracle is entirely interior.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              The horse takes up more space in the painting than the saint. Find the groom holding the horse — he looks vaguely confused. Caravaggio loved this move: giving historical weight to the people who were just there by accident.
+            </div>
+            <div class="artwork-hours">
+              <strong>Hours:</strong> Same as the Crucifixion of Saint Peter — same church, same chapel. See both on one visit.
+            </div>
+          </div>
+        </div>
+
+        <!-- Painting 5 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="madonna-loreto.jpg" alt="Madonna di Loreto">
+          <div class="artwork-header">
+            <div class="artwork-title">Madonna di Loreto</div>
+            <div class="artwork-meta">Caravaggio · c. 1604–06</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 Sant'Agostino — first chapel on left</div>
+            <p class="artwork-desc">A Madonna stands at a doorway holding the Christ child, and two pilgrims kneel before her. The pilgrims' feet are dirty. Their clothes are rough. Caravaggio used real people off the street as models — the Madonna was reportedly a Roman courtesan named Lena. Contemporary accounts say this painting caused a scandal. The people praying in front of it probably didn't care. It looked like them.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              The pilgrims' feet are facing you directly, unwashed, with cracked heels. Dirty feet in devotional painting was a deliberate provocation. Caravaggio understood that the people who needed comfort from sacred images weren't aristocrats — they were these people.
+            </div>
+            <div class="artwork-hours">
+              <strong>Hours:</strong> Daily 7:45am–12pm &amp; 4–7:30pm<br>
+              <strong>Note:</strong> Sant'Agostino is a short walk from Piazza Navona. Easy to pair with a visit there.
+            </div>
+          </div>
+        </div>
+
+        <!-- Painting 6 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="death-virgin.jpg" alt="Death of the Virgin">
+          <div class="artwork-header">
+            <div class="artwork-title">Death of the Virgin</div>
+            <div class="artwork-meta">Caravaggio · c. 1601–06 · Louvre, Paris — but worth knowing</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 Originally commissioned for Santa Maria della Scala, Trastevere</div>
+            <p class="artwork-desc">This one isn't in Rome anymore — it's in the Louvre — but it was commissioned for a church in your neighborhood, Trastevere, and rejected so decisively that it's worth knowing why. The Madonna is dead, swollen, with bare feet dangling off a table. The apostles around her actually weep. The church that commissioned it refused to accept it. Peter Paul Rubens bought it immediately for his patron, calling it a masterpiece. He was right.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely (if you find a reproduction)</strong>
+              The rumor that Caravaggio modeled the dead Virgin on a drowned prostitute pulled from the Tiber may not be true — but it was widely believed at the time, which tells you something about how the painting reads. She looks like a real dead woman. That was the problem.
+            </div>
+            <div class="artwork-hours">
+              <strong>Note:</strong> Walk past Santa Maria della Scala in Trastevere if you have time. It's your neighborhood church, essentially — and knowing what was once meant to hang there adds something.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /paintings -->
+
+
+    <!-- ══════════════════════════════════════
+         TAB: SCULPTURES (Bernini)
+    ══════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-sculptures">
+      <div class="content-tab">
+
+        <div class="content-hero">
+          <h2>Bernini's Rome</h2>
+          <p>Gian Lorenzo Bernini didn't just make sculptures — he remade Rome. He was seventeen when he carved his first major work, and he was still producing masterpieces in his seventies. What Caravaggio did with paint — capturing the precise instant of drama, making the canvas feel alive — Bernini did with marble.</p>
+        </div>
+
+        <div class="alert-banner">
+          <div class="alert-icon">⚠️</div>
+          <div class="alert-text"><strong>Borghese Gallery requires advance reservations</strong> — and they often sell out weeks ahead, especially in spring. If you haven't booked yet, do it today at <strong>galleriaborghese.it</strong>. Visits are strictly timed at 2 hours. No exceptions, no walk-ins. Plan accordingly.</div>
+        </div>
+
+        <!-- Sculpture 1 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="apollo-daphne.jpg" alt="Apollo and Daphne">
+          <div class="artwork-header">
+            <div class="artwork-title">Apollo and Daphne</div>
+            <div class="artwork-meta">Bernini · 1622–25 · Marble</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 Borghese Gallery — Room III</div>
+            <p class="artwork-desc">This is the one. Apollo reaches for Daphne in the instant she transforms into a laurel tree — bark crawls up her legs, leaves burst from her fingers, her hair becomes branches. Bernini was twenty-four when he finished it. It should be physically impossible to carve this in marble. Her hair, the bark, the individual leaves — they look like they moved a second ago and might move again. Walk around it slowly.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              Find the expression on Daphne's face — not terror, exactly. Something more complicated. Then find Apollo's face: he's caught her, his hand is on her hip, and he's already losing her. The whole myth is in two expressions.
+            </div>
+            <div class="artwork-hours">
+              <strong>Hours:</strong> Tue–Sun 9am–7pm (last entry 5pm) · Closed Monday<br>
+              <strong>Reservations required</strong> — book at galleriaborghese.it · €13 + €2 booking fee
+            </div>
+          </div>
+        </div>
+
+        <!-- Sculpture 2 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="rape-proserpina.jpg" alt="The Rape of Proserpina">
+          <div class="artwork-header">
+            <div class="artwork-title">The Rape of Proserpina</div>
+            <div class="artwork-meta">Bernini · 1621–22 · Marble</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 Borghese Gallery — Room IV</div>
+            <p class="artwork-desc">Pluto lifts Proserpina as she tries to escape his grip. Bernini was twenty-three when he carved this. His fingers press into her thigh — marble that appears, impossibly, to give under the pressure of his grip. Her tears are marble. Her twisted body, her straining muscles, the three-headed Cerberus at Pluto's feet — all marble, carved in less than a year.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              Put your face close to where Pluto's fingers press into her thigh. The indentation is real — the marble deforms under a stone hand. Bernini understood, somehow, that the goal wasn't to carve marble that looked like skin. It was to carve marble that you'd instinctively want to pull away from.
+            </div>
+          <img class="artwork-img natural" src="rape-proserpina-detail.jpg" alt="The Rape of Proserpina — detail" style="margin-top:0;">
+          <div class="artwork-detail-caption">
+            <strong>Detail — Pluto's Hand</strong>
+            Bernini was twenty-three. The indentation you're looking at — stone fingers pressing into stone flesh — should not be physically possible to carve. The marble doesn't just look soft. It reads as soft. Your brain keeps trying to correct the information your eyes are sending it, and it can't.
+          </div>
+            <div class="artwork-hours">
+              <strong>Hours:</strong> Same as above — same building, two rooms over from Apollo and Daphne.
+            </div>
+          </div>
+        </div>
+
+        <!-- Sculpture 3 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="david-bernini.jpg" alt="David">
+          <div class="artwork-header">
+            <div class="artwork-title">David</div>
+            <div class="artwork-meta">Bernini · 1623–24 · Marble</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 Borghese Gallery — Room II</div>
+            <p class="artwork-desc">Every sculptor of the era carved a David. Michelangelo's is calm, perfect, contemplating the coming battle. Bernini's is mid-swing, body coiled, lips tight, brow furrowed in concentration. Bernini gave us the moment everyone else avoided: the uncomfortable, unglamorous instant of actual combat. The face, reportedly, is Bernini's own — he used a mirror.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              The lute and harp discarded on the ground at his feet — David the musician, before the fight. Then find the direction of his gaze: Goliath is somewhere behind you, in the space of the room. Bernini designed the sculpture to pull you into the scene.
+            </div>
+            <div class="artwork-hours">
+              <strong>Hours:</strong> Same as above.
+            </div>
+          </div>
+        </div>
+
+        <!-- Sculpture 4 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="ecstasy-teresa.jpg" alt="Ecstasy of Saint Teresa">
+          <div class="artwork-header">
+            <div class="artwork-title">Ecstasy of Saint Teresa</div>
+            <div class="artwork-meta">Bernini · 1647–52 · Marble and gilded bronze</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 Santa Maria della Vittoria — Cornaro Chapel</div>
+            <p class="artwork-desc">Teresa of Ávila described in her writings an angel piercing her heart with a golden spear, and the experience as simultaneously painful and transcendent. Bernini took her at her word. Teresa floats on a marble cloud, her robes billowing, her face in a state that — yes — looks like what it looks like. On the side walls, members of the Cornaro family watch from theater boxes, as if they've come to observe. Bernini designed the whole chapel as a unified theatrical experience.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              The gilded bronze rays behind the figures aren't just decorative — there's a hidden window above that catches real light and directs it down onto the marble. The effect was calculated. Bernini wanted divine light to look exactly like this.
+            </div>
+          <img class="artwork-img natural" src="ecstasy-teresa-full view.jpg" alt="Ecstasy of Saint Teresa — full chapel view" style="margin-top:0;">
+          <div class="artwork-detail-caption">
+            <strong>The Full Chapel — Bernini's Theater</strong>
+            Step back and look at the whole room before you focus on the sculpture. The Cornaro family — Bernini's patrons — are carved into boxes on either side, watching Teresa the way an audience watches a stage. Bernini didn't design a sculpture and put it in a chapel. He designed a total experience: the architecture, the light source, the audience, the drama. The sculpture is the centerpiece of something much larger.
+          </div>
+            <div class="artwork-hours" style="margin-top:0.8rem;">
+              <strong>Hours:</strong> Mon–Sat 8:30am–12pm &amp; 3:30–6pm · Sun 3:30–6pm<br>
+              <strong>Free entry.</strong> The chapel is small — go early or late to have it to yourself.
+            </div>
+          </div>
+        </div>
+
+        <!-- Sculpture 5 -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="four-rivers.jpg" alt="Fountain of the Four Rivers">
+          <div class="artwork-header">
+            <div class="artwork-title">Fountain of the Four Rivers</div>
+            <div class="artwork-meta">Bernini · 1648–51 · Marble and travertine</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 Piazza Navona</div>
+            <p class="artwork-desc">Four colossal figures representing four great rivers — the Nile, Ganges, Danube, and Río de la Plata — support an ancient Egyptian obelisk in the center of Rome's most beautiful piazza. The Nile figure has his face covered, supposedly because the source of the Nile was unknown in Bernini's time. The story that one figure is shielding his eyes from Borromini's nearby church facade — a dig at his rival — is almost certainly apocryphal. But it's a great story.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              The figures aren't just sitting there — they're reacting to their environment. The Río de la Plata shields his eyes from something above. The Nile covers his face. Bernini built movement and narrative into what could have been a static heraldic monument.
+            </div>
+            <div class="artwork-hours">
+              <strong>Hours:</strong> Always open — Piazza Navona is a public square.<br>
+              <strong>Note:</strong> The piazza is best early morning before the tourist crowds arrive, or at night when it's lit and the restaurants are full.
+            </div>
+          </div>
+        </div>
+
+        <!-- Sculpture 6: Ponte Sant'Angelo -->
+        <div class="artwork-card">
+          <img class="artwork-img natural" src="ponte-santangelo.jpg" alt="Ponte Sant'Angelo">
+          <div class="artwork-header">
+            <div class="artwork-title">The Angels of Ponte Sant'Angelo</div>
+            <div class="artwork-meta">Bernini &amp; studio · 1669–71 · Marble</div>
+          </div>
+          <div class="artwork-body">
+            <div class="artwork-location">📍 Ponte Sant'Angelo — across the Tiber toward Castel Sant'Angelo</div>
+            <p class="artwork-desc">The bridge itself is ancient Roman — built by Hadrian in 134 AD. Bernini added ten angels lining its sides, each carrying an instrument of Christ's Passion. He designed all ten and carved two himself (those two are actually in a church now; copies stand on the bridge). Walking across is a different experience from museum-going: you're outside, over the Tiber, with Castel Sant'Angelo ahead of you. The angels line up on either side like a processional.</p>
+            <div class="artwork-lookclosely">
+              <strong>Look closely</strong>
+              Each angel holds something — the crown of thorns, the nails, the sponge, the sudarium. They're not just decorative. They're telling a sequential story. Walk slowly, left to right, and follow it.
+            </div>
+          <img class="artwork-img natural" src="ponte-santangelo-detail.jpg" alt="Ponte Sant'Angelo — angel detail" style="margin-top:0;">
+          <div class="artwork-detail-caption">
+            <strong>Detail — One of the Angels</strong>
+            Up close you get what photographs of the full bridge can't show: the faces are individuated, expressive, each one a distinct presence. These aren't generic decorative figures. Bernini — or his studio working from his designs — gave each angel a specific emotional weight that matches what they're carrying. The one holding the crown of thorns looks different from the one holding the nails. Pay attention to the faces.
+          </div>
+            <div class="artwork-hours" style="margin-top:0.8rem;">
+              <strong>Hours:</strong> Always open — free, public bridge.<br>
+              <strong>Note:</strong> Best at golden hour, when the light hits the white marble and the Tiber goes copper. Worth planning around.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /sculptures -->
+
+
+    <!-- ══════════════════════════════════════
+         TAB: HISTORY
+    ══════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-history">
+      <div class="content-tab">
+
+        <div class="content-hero">
+          <h2>The Long Story</h2>
+          <p>Rome is one of those places where you can't really separate what you're looking at from what happened there. The same hills, the same river, two and a half thousand years of continuous human presence. Ancient, medieval, Renaissance, Baroque — it's all stacked on top of itself, sometimes literally. These are five moments in that story worth having in your head before you walk around.</p>
+        </div>
+
+        <div class="content-section">
+          <div class="section-header">
+            <span class="section-icon">🏛️</span>
+            <span class="section-title">The Roman Forum — Where the Republic Happened</span>
+          </div>
+          <div class="section-body">
+            <span class="era-badge ancient">Ancient Rome · c. 500 BC – 44 BC</span>
+            <p>The Forum was the center of Roman public life for roughly a thousand years. Senate debates, trials, elections, religious ceremonies, triumphal processions — it all happened here. What you see now is mostly rubble, which is part of what makes it worth visiting: you have to do the imaginative work. The Arch of Septimius Severus is still mostly intact. The Temple of Saturn still has eight columns standing. Julius Caesar was cremated somewhere near the Temple of Vesta, and people still leave flowers there.</p>
+            <p style="margin-top:0.6rem;">The Forum was essentially a swamp before the Romans drained it in the 7th century BC. They built a sewer — the Cloaca Maxima — that still functions today. That's the kind of engineering feat that explains how a city on seven muddy hills became the center of the Western world.</p>
+          </div>
+        </div>
+
+        <div class="content-section">
+          <div class="section-header">
+            <span class="section-icon">⚔️</span>
+            <span class="section-title">The Colosseum — What It Actually Was</span>
+          </div>
+          <div class="section-body">
+            <span class="era-badge ancient">Ancient Rome · 72–80 AD</span>
+            <p>The Colosseum held somewhere between 50,000 and 80,000 people and was essentially Rome's largest entertainment complex. The gladiatorial combats are what everyone knows, but the arena also hosted animal hunts, public executions, and occasional theatrical performances. The floor of the arena was wooden and covered with sand — <em>arena</em> is the Latin word for sand. Beneath it was a complex system of tunnels and lifts that could raise animals, scenery, and fighters to the surface through trapdoors.</p>
+            <p style="margin-top:0.6rem;">The games were free and the Emperor often distributed food — bread and circuses, as the satirist Juvenal put it, disparagingly. It wasn't mindless entertainment. It was a political tool: keep the urban poor fed and spectacularly distracted and they won't organize against you. A formula that has had a long career.</p>
+          </div>
+        </div>
+
+        <div class="content-section">
+          <div class="section-header">
+            <span class="section-icon">🕍</span>
+            <span class="section-title">Trastevere — The Neighborhood You're Staying In</span>
+          </div>
+          <div class="section-body">
+            <span class="era-badge ancient">Ancient Rome through present</span>
+            <p>Trastevere — literally "across the Tiber" — was the working-class neighborhood of ancient Rome. Jewish communities settled here, freedmen, merchants, foreign immigrants. It was never fashionable. It was real. The neighborhood has been continuously inhabited for over two thousand years, which means the streets you're walking on follow the same curves they did when Augustus was emperor.</p>
+            <p style="margin-top:0.6rem;">The Basilica di Santa Maria in Trastevere, a five-minute walk from the American Academy, is one of the oldest churches in Rome — possibly founded in the 3rd century, though the current building dates to the 12th. The mosaics inside are extraordinary. It's easy to walk past without going in. Don't.</p>
+          </div>
+        </div>
+
+        <div class="content-section">
+          <div class="section-header">
+            <span class="section-icon">🌅</span>
+            <span class="section-title">The Pantheon — The Best Preserved Building in the Ancient World</span>
+          </div>
+          <div class="section-body">
+            <span class="era-badge ancient">Ancient Rome · 118–125 AD</span>
+            <p>Built by Emperor Hadrian and consecrated as a church in 609 AD — which is why it survived when almost everything else was quarried for building material. The dome was the largest in the world for thirteen centuries, until Brunelleschi built Florence's Duomo in the 15th century. It's still the largest unreinforced concrete dome ever built. The oculus — the circular opening at the top — is 27 feet wide and open to the sky. When it rains, the water falls on the slightly convex marble floor and drains through hidden holes.</p>
+            <p style="margin-top:0.6rem;">Raphael is buried here. Two Italian kings. Stand in the center and look up for a while. The proportion of the building is exactly right — the height from floor to oculus equals the diameter of the dome. A perfect sphere would fit exactly inside. Hadrian's architects knew what they were doing.</p>
+          </div>
+        </div>
+
+        <div class="content-section">
+          <div class="section-header">
+            <span class="section-icon">✏️</span>
+            <span class="section-title">Raphael &amp; the Vatican — The Renaissance's Greatest Commission</span>
+          </div>
+          <div class="section-body">
+            <span class="era-badge renaissance">Italian Renaissance · c. 1508–1520</span>
+            <p>Pope Julius II hired both Michelangelo and Raphael in the same years — Michelangelo for the Sistine Chapel ceiling, Raphael for the Vatican's private papal apartments (the Stanze di Raffaello). They were working at the same time, in the same building, and were reportedly not fans of each other. Michelangelo refused to let anyone see the Sistine Chapel until it was finished. Raphael apparently got a peek anyway.</p>
+            <p style="margin-top:0.6rem;">The Vatican Museums are worth a full half-day at minimum — the Sistine Chapel is at the end of a very long walk through some of the greatest accumulated art and antiquities in the world. The Laocoön sculpture, the Apollo Belvedere, Raphael's <em>School of Athens</em> — these aren't detours on the way to the Sistine. They're the point. Give yourself time.</p>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /history -->
+
+
+    <!-- ══════════════════════════════════════
+         TAB: RESTAURANTS
+    ══════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-restaurants">
+      <div class="content-tab">
+
+        <div class="content-hero">
+          <h2>Where to Eat in Trastevere</h2>
+          <p>Trastevere has become one of the more touristed neighborhoods in Rome, which means you have to be a little thoughtful. The traps are real — menus in four languages posted outside, someone trying to hand you a flyer. The good places don't need to advertise. These five are worth your time.</p>
+        </div>
+
+        <div class="resto-card">
+          <div class="resto-header">
+            <div class="resto-name">Da Enzo al 29</div>
+            <div class="resto-vibe">Roman Trattoria · Classic</div>
+          </div>
+          <div class="resto-body">
+            <p>This is old-school Roman cooking without apology or performance. Cacio e pepe that tastes like someone's grandmother invented it, coda alla vaccinara (oxtail stew) that will recalibrate your understanding of what braised meat can be, and artichokes done two ways depending on the season — fried crisp (alla giudia) or braised with garlic and herbs (alla romana). The room is small, the tables are close together, and the whole operation runs on a kind of cheerful efficiency. Go for lunch if you can — slightly easier to get in, same food.</p>
+            <div class="resto-details">
+              <strong>Address:</strong> Via dei Vascellari 29, Trastevere<br>
+              <strong>Hours:</strong> Mon–Sat 12:30–3pm &amp; 7:30–11pm · Closed Sunday<br>
+              <strong>Note:</strong> Reservations strongly recommended for dinner.
+            </div>
+          </div>
+        </div>
+
+        <div class="resto-card">
+          <div class="resto-header">
+            <div class="resto-name">Tonnarello</div>
+            <div class="resto-vibe">Lively Trattoria · Outdoor Seating</div>
+          </div>
+          <div class="resto-body">
+            <p>One of the great outdoor dining experiences in Rome, on a narrow cobblestone street just off the main piazza. It gets loud, it gets busy, and that's part of it. The pasta here is reliable and good — carbonara, amatriciana, gricia. Order the supplì (fried rice balls) to start. This is the kind of place where you don't rush; you sit outside with a carafe of house wine and watch Trastevere do its thing for a couple of hours. Not the most refined meal you'll have, but possibly the most Roman.</p>
+            <div class="resto-details">
+              <strong>Address:</strong> Via della Paglia 1, Trastevere<br>
+              <strong>Hours:</strong> Daily 12pm–midnight<br>
+              <strong>Note:</strong> Walk-ins usually work for lunch; dinner can have a wait. Worth it.
+            </div>
+          </div>
+        </div>
+
+        <div class="resto-card">
+          <div class="resto-header">
+            <div class="resto-name">Grazia &amp; Graziella</div>
+            <div class="resto-vibe">Neighborhood Gem · Quiet</div>
+          </div>
+          <div class="resto-body">
+            <p>Harder to find and better for it. This is the kind of small family-run trattoria that used to be common all over Trastevere and is now increasingly rare — no frills, genuinely local clientele, a short menu that changes by season and what came in from the market. The abbacchio (Roman lamb) is exceptional when it's on, and it usually is in late March and April because Easter is close. The wine list is short and the house wine is perfectly fine. Come hungry and without a time constraint.</p>
+            <div class="resto-details">
+              <strong>Address:</strong> Via Ruggero Bonghi 11, Trastevere<br>
+              <strong>Hours:</strong> Tue–Sun lunch &amp; dinner · Closed Monday<br>
+              <strong>Note:</strong> Cash preferred. Not all cards accepted — ask before ordering.
+            </div>
+          </div>
+        </div>
+
+        <div class="resto-card">
+          <div class="resto-header">
+            <div class="resto-name">Supplì Roma</div>
+            <div class="resto-vibe">Street Food · Quick Stop</div>
+          </div>
+          <div class="resto-body">
+            <p>Not a sit-down restaurant — a counter serving Rome's best street food, and worth knowing about for the moments when you don't want a two-hour meal. The supplì (fried rice balls filled with meat ragù and mozzarella) are the thing, and they're as good as anything you'll eat in Rome. Order two, eat them standing on the sidewalk, move on. There's also pizza al taglio (by the slice) that's excellent. This is what Romans eat when they're in a hurry and don't want to compromise.</p>
+            <div class="resto-details">
+              <strong>Address:</strong> Via di San Francesco a Ripa 137, Trastevere<br>
+              <strong>Hours:</strong> Daily 11am–10pm<br>
+              <strong>Note:</strong> There's often a line. It moves fast. Worth the wait.
+            </div>
+          </div>
+        </div>
+
+        <div class="resto-card">
+          <div class="resto-header">
+            <div class="resto-name">Osteria della Gensola</div>
+            <div class="resto-vibe">Seafood · Special Occasion</div>
+          </div>
+          <div class="resto-body">
+            <p>If there's a night for something a step up, this is it. Roman-Sicilian seafood cooking in a candlelit room that manages to feel elegant without being stiff. The crudi (raw seafood) are exceptional, the pasta with ricci di mare (sea urchin) is the kind of thing you think about on the flight home, and the whole grilled fish is exactly right. Rome isn't primarily a seafood city — it's a meat and pasta city — which is partly why this place stands out. The kitchen knows what it's doing.</p>
+            <div class="resto-details">
+              <strong>Address:</strong> Piazza della Gensola 15, Trastevere<br>
+              <strong>Hours:</strong> Daily 12:30–3pm &amp; 7:30–11:30pm<br>
+              <strong>Note:</strong> Reservations recommended, especially for dinner. This one books up.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /restaurants -->
+
+  </div><!-- /content -->
+</div><!-- /app -->
+
+
+<script>
+  function launchApp() {
+    document.getElementById('intro').style.display = 'none';
+    const app = document.getElementById('app');
+    app.style.display = 'flex';
+  }
+
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    document.querySelector('.content').scrollTop = 0;
+  }
+</script>
+
+</body>
+</html>
