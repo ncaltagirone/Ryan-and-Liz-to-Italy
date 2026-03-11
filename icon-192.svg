@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#1C1810"/>
+  <!-- Colosseum arch silhouette -->
+  <rect x="24" y="120" width="144" height="48" rx="2" fill="#C8872A" opacity="0.15"/>
+  <!-- Three arches -->
+  <path d="M32,168 L32,128 Q32,112 48,112 Q64,112 64,128 L64,168 Z" fill="none" stroke="#C8872A" stroke-width="4"/>
+  <path d="M80,168 L80,128 Q80,112 96,112 Q112,112 112,128 L112,168 Z" fill="none" stroke="#C8872A" stroke-width="4"/>
+  <path d="M128,168 L128,128 Q128,112 144,112 Q160,112 160,128 L160,168 Z" fill="none" stroke="#C8872A" stroke-width="4"/>
+  <!-- Horizontal lines -->
+  <line x1="24" y1="110" x2="168" y2="110" stroke="#C8872A" stroke-width="3" opacity="0.6"/>
+  <line x1="24" y1="168" x2="168" y2="168" stroke="#C8872A" stroke-width="3" opacity="0.6"/>
+  <!-- R & L monogram -->
+  <text x="96" y="88" font-family="Georgia, serif" font-size="42" font-style="italic" fill="#C8872A" text-anchor="middle" dominant-baseline="middle">R&amp;L</text>
+</svg>
